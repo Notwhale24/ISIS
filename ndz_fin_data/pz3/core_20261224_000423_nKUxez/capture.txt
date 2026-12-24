@@ -1,0 +1,13 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x77e9581fe640 (LWP 1084)]
+Config: crash.conf
+Размер данных: 0 байт; заголовок: 9 байт
+Node 0 joined, node_count = 3, group 239.10.0.1:29531, CSV: crash.csv
+No dedicated CPU. For stable times start with sudo ./run_rt.sh
+
+Thread 1 "isis_debug" received signal SIGSEGV, Segmentation fault.
+0x0000621bd4ace23d in crash_out_of_bounds () at /mnt/d/ndz_fin_data/exchange.cpp:97
+97	    for (int i = 0;; ++i) buffer[i] = i;
+warning: target file /proc/1081/cmdline contained unexpected null characters
+Saved corefile core

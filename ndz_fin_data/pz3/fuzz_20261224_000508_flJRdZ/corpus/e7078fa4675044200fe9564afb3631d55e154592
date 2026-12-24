@@ -1,0 +1,6 @@
+group= 239.1.0.1 
+port=5
+duration_s =0
+loopback= 0
+exchange_limit_us =2
+loss_timeout_ms=°¼

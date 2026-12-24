@@ -1,0 +1,8 @@
+exchange_limit_us=9
+silence_timeout_s=5#
+start_timeout_s=4 
+crash_round=4 
+group=239.1.0.1
+port =1 
+duration_s=9
+0

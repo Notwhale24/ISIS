@@ -1,0 +1,16 @@
+#µ—A).
+# ID —.
+
+node_count = 6 #..256
+group =239.10.0.1        #∞–¥—
+port =161 #ÇDP
+duration_s = 600 #rl
+loopback = 0   
+
+exchange_limit_us = 400# —∞
+loss_timeout_ms = 22      # ∞–,—Å
+silence_timeout_s = 6   #— Åè
+start_timeout_s = 40 #
+
+# .
+d†ªø

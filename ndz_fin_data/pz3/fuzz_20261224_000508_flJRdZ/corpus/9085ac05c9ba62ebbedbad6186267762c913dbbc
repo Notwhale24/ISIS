@@ -1,0 +1,17 @@
+ 
+
+#/
+
+
+ 
+
+
+
+group=239.0.0.1  
+port = 4
+duration_s =8
+loopback = 1 
+exchange_limit_us=2 #
+loss_timeout_ms=1
+start_timeout_s =5
+c

@@ -1,0 +1,8 @@
+Дата: 2026-12-23T18:25:12.804363+03:00
+Проверка аварийного режима без GDB: изолированный запуск; core отключён в этой проверке.
+Config: crash.conf
+Размер данных: 0 байт; заголовок: 9 байт
+Node 0 joined, node_count = 3, group 239.10.0.1:29531, CSV: crash.csv
+No dedicated CPU. For stable times start with sudo ./run_rt.sh
+Код возврата процесса: -11
+Подтверждён SIGSEGV (сигнал 11). Разбор GDB ещё не выполнен.

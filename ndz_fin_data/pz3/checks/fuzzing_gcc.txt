@@ -1,0 +1,5 @@
+Дата: 2026-12-23T18:10:13+03:00
+Метод: самостоятельный генератор мутаций, GCC + ASan/UBSan; не libFuzzer.
+g++ (Debian 14.2.0-19) 14.2.0
+LeakSanitizer disabled (ASan memory access and UBSan enabled).
+100000 mutated inputs + 12 seeds OK

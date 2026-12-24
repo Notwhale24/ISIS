@@ -1,0 +1,4 @@
+exchange_limit_us = 8   #
+loss_timeout_ms = 11     
+start_timeout_s = 7    
+crash_round = 0

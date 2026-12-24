@@ -1,0 +1,11 @@
+node_count=3 
+loopback =0
+exchange_limit_us= 2
+loss_timeout_ms= 2 
+silence_timeout_s =5 
+start_timeout_s= 7#µ½
+crash_round =6
+group = 239.1.0.0 
+port= 3
+duration_s = 0 
+s=Ð

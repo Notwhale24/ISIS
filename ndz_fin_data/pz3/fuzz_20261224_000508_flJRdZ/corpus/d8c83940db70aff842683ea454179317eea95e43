@@ -1,0 +1,16 @@
+# � Фсех ПК.
+# ID узе указыЂ��ЎаѺе.
+
+node_count = 6            # �бмене вм�е�ом, 2..256
+group = 239.10.0.1        # адрес групп.ы multicast
+port = 1615               # порт[ UDP
+duration_s = 600          # скھлько секунд мдёт обмен, 0 - до Ctrl+C
+loopback = 0              # 1 - всети
+
+exchange_limit_us = 200   # требование к времени обмена, мкс
+loss_timeout_ms = 23      # скольЂ �щ�унд��, мс
+silence_timeout_s = 5     # нется
+start_timeout_s = 60      # скоһько клиент после �( с
+
+# Учебное паде�гѵно.
+crash_round = 0
