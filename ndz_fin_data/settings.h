@@ -17,7 +17,7 @@ struct Config {
     int start_timeout_s = 60;          // сколько клиент после запуска ждёт первый пакет
     int duration_s = 0;                // сколько секунд идёт обмен, 0 - до Ctrl+C
     int loopback = 0;                  // 1 - все узлы запущены на одном ПК, проверка без сети
-    int use_payload_file = 0;          // 1 - передавать данные из payload.bin
+    int use_payload_file = 0;          // 1 - передавать данные из message.bin
     int crash_round = 0;               // учебное падение на этом раунде, 0 - выключено
 };
 

@@ -1,4 +1,4 @@
-// Фаззинг разбора isis.conf. libFuzzer вызывает LLVMFuzzerTestOneInput тысячи раз в секунду
+// Фаззинг разбора network.conf. libFuzzer вызывает LLVMFuzzerTestOneInput тысячи раз в секунду
 // со случайно изменёнными данными. Ошибки памяти ловит AddressSanitizer, неопределённое поведение -
 // UndefinedBehaviorSanitizer, а проверки ниже - ошибки в самой логике разбора.
 #include <arpa/inet.h>
@@ -8,7 +8,7 @@
 #include <cstdlib>
 #include <string>
 
-#include "../config.h"
+#include "../settings.h"
 
 #define REQUIRE(condition)                                          \
     do {                                                            \

@@ -10,7 +10,7 @@ for cmd in g++ gdb timeout; do
     fi
 done
 
-# Отдельная папка: рабочий isis.conf, обычный бинарник и CSV не изменяются.
+# Отдельная папка: рабочий network.conf, обычный бинарник и CSV не изменяются.
 mkdir -p "$ROOT/pz3"
 OUT="$(mktemp -d "$ROOT/pz3/core_$(date +%Y%m%d_%H%M%S)_XXXXXX")"
 chmod 700 "$OUT"
@@ -30,8 +30,8 @@ CONF
 printf 'Дата: %s\n' "$(date -Is)" | tee gdb.txt
 g++ --version | head -n 1 | tee -a gdb.txt
 gdb --version | head -n 1 | tee -a gdb.txt
-g++ -std=c++17 -g -O0 -pthread "$ROOT/exchange.cpp" "$ROOT/timing.cpp" \
-    "$ROOT/config.cpp" -o isis_debug 2>&1 | tee -a gdb.txt
+g++ -std=c++17 -g -O0 -pthread "$ROOT/transfer.cpp" "$ROOT/metrics.cpp" \
+    "$ROOT/settings.cpp" -o isis_debug 2>&1 | tee -a gdb.txt
 
 # Разрешаем core в пределах текущего процесса. GDB сам сохраняет снимок
 # остановленного процесса, поэтому менять глобальный kernel.core_pattern не нужно.

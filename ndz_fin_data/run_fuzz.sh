@@ -22,7 +22,7 @@ printf 'Дата: %s\nМетод: libFuzzer + AddressSanitizer + UndefinedBehavi
 clang++ --version | tee -a fuzzing.txt
 if ! clang++ -std=c++17 -g -O1 -fsanitize=fuzzer,address,undefined \
     -fno-sanitize-recover=undefined "$ROOT/fuzz/fuzz_config.cpp" \
-    "$ROOT/config.cpp" -o fuzz_config 2>&1 | tee -a fuzzing.txt; then
+    "$ROOT/settings.cpp" -o fuzz_config 2>&1 | tee -a fuzzing.txt; then
     echo "Ошибка сборки. Проверьте наличие Clang и libclang-rt-dev." | tee -a fuzzing.txt >&2
     exit 1
 fi

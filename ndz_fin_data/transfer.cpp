@@ -14,9 +14,9 @@
 #include <fstream>
 #include <vector>
 
-#include "config.h"
+#include "settings.h"
 
-// Настройки из isis.conf. Читаются один раз при запуске, во время обмена не меняются.
+// Настройки из network.conf. Читаются один раз при запуске, во время обмена не меняются.
 Config config;
 
 // Пакет: номер раунда (8 байт, старший байт первым) и ID отправителя.
@@ -25,7 +25,7 @@ std::vector<unsigned char> send_buffer(HEADER_SIZE);
 
 bool load_payload() {
     if (!config.use_payload_file) return true;
-    std::ifstream file("payload.bin", std::ios::binary | std::ios::ate);
+    std::ifstream file("message.bin", std::ios::binary | std::ios::ate);
     if (!file) return false;
     const auto size = file.tellg();
     if (size < 1 || size > 51200) return false;
@@ -37,7 +37,7 @@ bool load_payload() {
 
 using Clock = std::chrono::steady_clock;
 
-// timing.cpp: запись CSV, статистика и вывод в отдельном потоке. Времена в наносекундах, -1 - пакета не было.
+// metrics.cpp: запись CSV, статистика и вывод в отдельном потоке. Времена в наносекундах, -1 - пакета не было.
 bool csv_open(const char* path, int node_count, int limit_us, bool every_second);
 void csv_push(unsigned long long round, long long exchange_ns, int lost, long long stall_ns,
               const long long* node_ns);
@@ -68,7 +68,7 @@ void check(int result, const char* operation) {
     }
 }
 
-// Ядро, которое скрипт run_rt.sh освободил для обмена. -1 - программа запущена без скрипта.
+// Ядро, которое скрипт launch.sh освободил для обмена. -1 - программа запущена без скрипта.
 int dedicated_cpu() {
     const char* text = std::getenv("ISIS_CPU");
     if (text == nullptr) return -1;
@@ -153,8 +153,8 @@ void finish_round(const Round& round, unsigned char id) {
 }
 
 int main(int argc, char** argv) {
-    // Без -c читается isis.conf из текущей папки, а если его нет, работают значения по умолчанию.
-    const char* config_path = "isis.conf";
+    // Без -c читается network.conf из текущей папки, а если его нет, работают значения по умолчанию.
+    const char* config_path = "network.conf";
     const bool config_given = argc >= 3 && std::strcmp(argv[1], "-c") == 0;
     if (config_given) {
         config_path = argv[2];
@@ -176,7 +176,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     if (!load_payload()) {
-        std::fprintf(stderr, "payload.bin: необходим читаемый файл размером 1–51200 байт\n");
+        std::fprintf(stderr, "message.bin: необходим читаемый файл размером 1–51200 байт\n");
         return 1;
     }
     const auto payload_size = send_buffer.size() - HEADER_SIZE;
@@ -234,7 +234,7 @@ int main(int argc, char** argv) {
     std::printf("Node %u joined, node_count = %d, group %s:%d, CSV: %s\n", static_cast<unsigned>(id),
                 config.node_count, config.group.c_str(), config.port, csv_path);
     if (cpu >= 0) std::printf("Exchange on dedicated CPU %d, memory locked: %s\n", cpu, locked ? "yes" : "no");
-    else std::printf("No dedicated CPU. For stable times start with sudo ./run_rt.sh\n");
+    else std::printf("No dedicated CPU. For stable times start with sudo ./launch.sh\n");
     std::fflush(stdout);
 
     const auto loss_timeout = std::chrono::milliseconds(config.loss_timeout_ms);

@@ -1,4 +1,4 @@
-#include "config.h"
+#include "settings.h"
 
 #include <arpa/inet.h>
 
